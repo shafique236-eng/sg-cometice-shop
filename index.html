@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>S&G Hayaat Beauty</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: Georgia, serif; background: #0b3d35; color: #f5e9c8; }
+  header { text-align: center; padding: 30px 10px; border-bottom: 1px solid #c9a24b; }
+  header h1 { color: #e6c26a; font-size: 2.2em; letter-spacing: 2px; }
+  header p { margin-top: 8px; color: #d9c58f; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 24px; padding: 30px; max-width: 1200px; margin: auto; }
+  .card { background: #11504a; border: 1px solid #c9a24b; border-radius: 14px; padding: 16px; }
+  .card img { width: 100%; border-radius: 10px; background: #0b3d35; }
+  .card h3 { color: #e6c26a; margin: 12px 0 4px; }
+  .card small { color: #cbb77f; }
+  .card ul { margin: 10px 0 10px 18px; font-size: 0.9em; }
+  .price { font-size: 1.3em; color: #e6c26a; margin: 8px 0; }
+  button { background: #c9a24b; color: #0b3d35; border: none; padding: 10px 16px; border-radius: 8px; font-weight: bold; cursor: pointer; }
+  button:hover { background: #e6c26a; }
+</style>
+</head>
+<body>
+<header>
+  <h1>S&G HAYAAT BEAUTY</h1>
+  <p>Halal-Friendly · Paraben-Free · Cruelty-Free · Dermatologically Tested</p>
+</header>
+<div class="grid" id="products"></div>
+
+<script>
+  fetch('/api/products').then(r => r.json()).then(data => {
+    document.getElementById('products').innerHTML = data.map(p => `
+      <div class="card">
+        <img src="${p.image}" alt="${p.name}">
+        <h3>${p.name}</h3>
+        <small>${p.size} · ${p.tagline}</small>
+        <ul>${p.benefits.map(b => <li>${b}</li>).join('')}</ul>
+        <div class="price">कीमत जल्द</div>
+        <button>कार्ट में डालें</button>
+      </div>`).join('');
+  });
+</script>
+</body>
+</html>
